@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, signal } from '@angular/core';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
+import { TokenService } from '../../servicos/token-service';
 
 @Component({
   selector: 'app-main',
@@ -10,7 +11,7 @@ import { Router, RouterModule, RouterOutlet } from '@angular/router';
 })
 export class Main implements OnInit {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private tokenService: TokenService) {}
 
   skipAnimation = true;
   isLeftSidebarCollapsed = signal<boolean>(true);
@@ -37,6 +38,10 @@ export class Main implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.tokenService.getPapel() === 'ADMIN') {
+      this.items.splice(this.items.length - 1, 0,
+        { routeLink: 'auditoria-agente', icon: 'fas fa-clipboard-list', label: 'Auditoria IA' });
+    }
     this.checkMobileView();
     this.isLeftSidebarCollapsed.set(true);
 
