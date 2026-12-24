@@ -15,6 +15,7 @@ import { Pagamentos } from './componentes/pagamentos/pagamentos';
 import { EditorPagamentos } from './componentes/editor-pagamentos/editor-pagamentos';
 import { Fretes } from './componentes/fretes/fretes';
 import { EditorFrete} from './componentes/editor-frete/editor-frete';
+import { AuditoriaAgenteComponente } from './componentes/auditoria-agente/auditoria-agente';
 import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -36,6 +37,7 @@ export const routes: Routes = [
       { path: 'usuarios', component: Usuarios },
       { path: 'editor-usuario/:id', component: EditorUsuario },
       { path: 'financeiro', component: Financeiro },
+      { path: 'auditoria-agente', component: AuditoriaAgenteComponente },
       { path: 'pagamentos', component: Pagamentos },
       { path: 'editor-pagamentos/:id', component: EditorPagamentos },
       { path: 'editor-frete/:id', component: EditorFrete },

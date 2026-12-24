@@ -1,0 +1,63 @@
+<div class="container-fluid">
+  <h3 class="text-center">Auditoria do Agente</h3>
+
+  <form class="filtros" (ngSubmit)="filtrar()">
+    <label>De <input type="date" name="de" [(ngModel)]="filtro.de"></label>
+    <label>Até <input type="date" name="ate" [(ngModel)]="filtro.ate"></label>
+    <label>Sessão <input type="text" name="sessao" [(ngModel)]="filtro.sessao"></label>
+    <label>E-mail do cliente <input type="email" name="cliente" [(ngModel)]="filtro.cliente"></label>
+    <button pButton type="submit" label="Filtrar" icon="pi pi-search"></button>
+  </form>
+
+  @if (erro()) {
+    <div class="alert alert-danger" role="alert">{{ erro() }}</div>
+  }
+
+  <p-table
+    [value]="registros()"
+    [lazy]="true"
+    (onLazyLoad)="aoMudarPagina($event)"
+    [first]="primeiro"
+    [rows]="tamanhoPagina"
+    [totalRecords]="total()"
+    [loading]="carregando()"
+    [paginator]="true"
+    class="p-datatable-gridlines">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Data e cliente</th>
+        <th>Conversa</th>
+        <th>Ações e resultados</th>
+        <th>Detalhes</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-r>
+      <tr>
+        <td>
+          <div>{{ r.criadoEm | date: 'dd/MM/yyyy HH:mm:ss' }}</div>
+          <div>{{ r.cliente || 'Visitante' }}</div>
+          <small class="sessao">{{ r.sessionId }}</small>
+        </td>
+        <td class="texto">
+          @if (r.mensagem) { <div><strong>Cliente:</strong> {{ r.mensagem }}</div> }
+          @if (r.resposta) { <div><strong>Agente:</strong> {{ r.resposta }}</div> }
+        </td>
+        <td class="texto">
+          @if (r.acoes) { <div>{{ r.acoes }}</div> }
+          @if (r.resultados) { <div>{{ r.resultados }}</div> }
+        </td>
+        <td>
+          <div>{{ r.modelo }}</div>
+          <div>{{ r.duracaoMs }} ms</div>
+          @if (r.erro) { <div class="text-danger">{{ r.erro }}</div> }
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="4" class="text-center">Nenhum registro encontrado.</td></tr>
+    </ng-template>
+  </p-table>
+</div>

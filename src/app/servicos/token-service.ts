@@ -44,6 +44,15 @@ export class TokenService {
     }
   }
 
+  /** Papel do usuário logado, usado só para montar o menu; quem autoriza é a API. */
+  public getPapel(): string | null {
+    const token = this.getToken();
+    if (!token || !this.isTokenValid(token)) {
+      return null;
+    }
+    return jwtDecode<JwtPayload>(token)['role'] ?? null;
+  }
+
   public hasValidToken(): boolean {
     const token = this.getToken();
     if (!token) return false;
